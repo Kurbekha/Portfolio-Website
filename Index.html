@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geology Portfolio – IIT Bombay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --earth-dark: #2C1A0E;
+    --earth-brown: #5C3D1E;
+    --earth-mid: #8B5E3C;
+    --earth-warm: #C4975A;
+    --earth-sand: #D9BC8C;
+    --earth-cream: #F5EDD8;
+    --earth-light: #FBF7EE;
+    --stone-gray: #6B6560;
+    --moss-dark: #2D4A2D;
+    --moss: #4A7C59;
+    --moss-light: #7AAE8A;
+    --slate: #3D4D5C;
+    --accent: #C4975A;
+    --text-dark: #1A1208;
+    --text-mid: #4A3728;
+    --text-light: #7A6558;
+    --border: rgba(92,61,30,0.15);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--earth-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.6;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 2rem;
+    background: rgba(251,247,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(44,26,14,0.08); }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600;
+    color: var(--earth-brown);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--moss); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-mid); text-decoration: none;
+    position: relative; padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: var(--moss);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--earth-brown); }
+  .nav-links a:hover::after { width: 100%; }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--earth-brown); display: block; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--moss); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--moss); }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--earth-dark); margin-bottom: 0.5rem;
+  }
+  .hero-name em { font-style: italic; color: var(--earth-brown); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 400; color: var(--moss-dark);
+    margin-bottom: 2rem; letter-spacing: 0.03em;
+  }
+  .hero-desc {
+    font-size: 0.95rem; line-height: 1.8;
+    color: var(--text-light); max-width: 440px;
+    margin-bottom: 3rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--earth-brown); color: var(--earth-cream);
+    padding: 0.75rem 1.75rem; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--earth-dark); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid var(--earth-mid); color: var(--earth-mid);
+    padding: 0.75rem 1.75rem; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s; background: transparent; cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--earth-mid); color: var(--earth-cream); transform: translateY(-1px); }
+  .hero-right {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--earth-dark) 0%, var(--earth-brown) 40%, var(--moss-dark) 100%);
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 40px,
+      rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px
+    );
+  }
+  .hero-strata {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex; flex-direction: column;
+  }
+  .stratum {
+    height: 28px; opacity: 0.6;
+    animation: strataDrift 8s ease-in-out infinite alternate;
+  }
+  .stratum:nth-child(1) { background: #3D2B1A; animation-delay: 0s; }
+  .stratum:nth-child(2) { background: #5C3D1E; animation-delay: 0.4s; }
+  .stratum:nth-child(3) { background: #7A5230; animation-delay: 0.8s; }
+  .stratum:nth-child(4) { background: #4A7C59; animation-delay: 1.2s; opacity: 0.4; }
+  .stratum:nth-child(5) { background: #8B5E3C; animation-delay: 1.6s; }
+  .stratum:nth-child(6) { background: #2D4A2D; animation-delay: 2s; opacity: 0.5; }
+  .stratum:nth-child(7) { background: #C4975A; animation-delay: 2.4s; opacity: 0.3; }
+  .stratum:nth-child(8) { background: #5C3D1E; animation-delay: 2.8s; }
+  @keyframes strataDrift { from { transform: scaleX(1); } to { transform: scaleX(1.05); } }
+  .hero-icon-wrap {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 2rem;
+  }
+  .geo-circle {
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 1px solid rgba(196,151,90,0.4);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .geo-circle::before {
+    content: ''; position: absolute; inset: 12px; border-radius: 50%;
+    border: 1px solid rgba(196,151,90,0.2);
+  }
+  .geo-circle i { font-size: 4rem; color: var(--earth-sand); opacity: 0.9; }
+  .hero-badge {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.15em; color: var(--earth-sand);
+    text-transform: uppercase; opacity: 0.7;
+  }
+  .hero-stats {
+    position: absolute; bottom: 2rem; left: 6rem;
+    display: flex; gap: 3rem; z-index: 2;
+  }
+  .hero-stat span:first-child {
+    display: block; font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--earth-brown);
+  }
+  .hero-stat span:last-child {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light);
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { position: relative; z-index: 1; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--moss);
+    margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-tag::before { content: '//'; opacity: 0.6; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400;
+    color: var(--earth-dark); line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--earth-mid); }
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--earth-warm), transparent);
+    margin-top: 1.25rem;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  .py-section { padding: 7rem 0; }
+  .alt-bg { background: var(--earth-cream); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--earth-light); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start; }
+  .about-visual { position: relative; }
+  .about-card {
+    background: var(--earth-dark);
+    border-radius: 4px; overflow: hidden; position: relative;
+    aspect-ratio: 4/5;
+    display: flex; align-items: flex-end;
+  }
+  .about-card-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, var(--earth-brown) 0%, var(--moss-dark) 50%, var(--earth-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-card-bg i { font-size: 8rem; color: rgba(196,151,90,0.15); }
+  .about-card-info {
+    position: relative; z-index: 2; width: 100%;
+    background: linear-gradient(transparent, rgba(28,16,8,0.95));
+    padding: 2rem 1.5rem;
+    color: var(--earth-sand);
+  }
+  .about-card-info h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400;
+  }
+  .about-card-info p {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.1em; opacity: 0.7; margin-top: 0.3rem;
+  }
+  .about-badge {
+    position: absolute; top: 1.5rem; right: -1rem;
+    background: var(--moss); color: white;
+    padding: 0.5rem 1rem; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    box-shadow: 0 4px 16px rgba(74,124,89,0.3);
+  }
+  .about-content { padding-top: 1rem; }
+  .about-intro {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
+    font-weight: 400; font-style: italic; color: var(--earth-mid);
+    line-height: 1.6; margin-bottom: 1.5rem;
+    border-left: 2px solid var(--earth-warm); padding-left: 1.25rem;
+  }
+  .about-para { font-size: 0.95rem; line-height: 1.85; color: var(--text-light); margin-bottom: 1.25rem; }
+  .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+  .highlight-item {
+    background: var(--earth-cream); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.25rem;
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .highlight-item:hover { transform: translateY(-2px); border-color: var(--earth-warm); }
+  .highlight-item i { color: var(--moss); font-size: 1rem; margin-top: 2px; }
+  .highlight-item strong { display: block; font-size: 0.85rem; color: var(--earth-brown); margin-bottom: 0.25rem; }
+  .highlight-item span { font-size: 0.8rem; color: var(--text-light); line-height: 1.4; }
+
+  /* ── EDUCATION & TIMELINE ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--earth-warm), transparent);
+  }
+  .timeline-item { position: relative; padding-bottom: 3rem; padding-left: 2rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2rem; top: 8px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--earth-warm); border: 2px solid var(--earth-light);
+    box-shadow: 0 0 0 3px rgba(196,151,90,0.2);
+  }
+  .timeline-year {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.1em; color: var(--moss); margin-bottom: 0.5rem;
+  }
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    font-weight: 500; color: var(--earth-dark); margin-bottom: 0.25rem;
+  }
+  .timeline-sub { font-size: 0.85rem; color: var(--earth-mid); margin-bottom: 0.75rem; font-weight: 600; }
+  .timeline-desc { font-size: 0.88rem; line-height: 1.7; color: var(--text-light); }
+  .courses-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .course-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.08em; padding: 0.3rem 0.75rem;
+    background: rgba(74,124,89,0.1); color: var(--moss-dark);
+    border: 1px solid rgba(74,124,89,0.2); border-radius: 2px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--earth-dark); }
+  #skills .section-tag { color: var(--earth-sand); }
+  #skills .section-title { color: var(--earth-cream); }
+  #skills .section-title em { color: var(--earth-warm); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(196,151,90,0.15);
+    border-radius: 4px; padding: 2rem;
+    transition: border-color 0.3s, transform 0.2s, background 0.3s;
+  }
+  .skill-card:hover { border-color: rgba(196,151,90,0.4); transform: translateY(-3px); background: rgba(255,255,255,0.07); }
+  .skill-card-icon { font-size: 1.75rem; margin-bottom: 1.25rem; }
+  .skill-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+    font-weight: 500; color: var(--earth-sand); margin-bottom: 1rem;
+  }
+  .skill-item { margin-bottom: 0.9rem; }
+  .skill-item-label { display: flex; justify-content: space-between; margin-bottom: 0.35rem; }
+  .skill-item-label span:first-child { font-size: 0.82rem; color: rgba(245,237,216,0.7); }
+  .skill-item-label span:last-child { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--earth-warm); }
+  .skill-bar { height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .skill-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--moss), var(--earth-warm));
+    animation: fillBar 1.5s ease forwards;
+    transform-origin: left; transform: scaleX(0);
+  }
+  @keyframes fillBar { to { transform: scaleX(1); } }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .project-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(44,26,14,0.12); }
+  .project-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; }
+  .project-visual {
+    aspect-ratio: 16/9; background: linear-gradient(135deg, var(--earth-brown), var(--moss-dark));
+    display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  }
+  .project-card.featured .project-visual { aspect-ratio: auto; min-height: 260px; }
+  .project-visual i { font-size: 3.5rem; color: rgba(196,151,90,0.5); position: relative; z-index: 2; }
+  .project-visual-pattern {
+    position: absolute; inset: 0; opacity: 0.3;
+    background: repeating-linear-gradient(
+      90deg, transparent, transparent 20px,
+      rgba(255,255,255,0.05) 20px, rgba(255,255,255,0.05) 21px
+    ),
+    repeating-linear-gradient(
+      0deg, transparent, transparent 20px,
+      rgba(255,255,255,0.05) 20px, rgba(255,255,255,0.05) 21px
+    );
+  }
+  .project-type {
+    position: absolute; top: 1rem; left: 1rem;
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: rgba(28,16,8,0.5); color: var(--earth-sand);
+    padding: 0.3rem 0.7rem; border-radius: 2px;
+  }
+  .project-body { padding: 1.75rem; }
+  .project-num {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    color: var(--earth-warm); letter-spacing: 0.1em; margin-bottom: 0.5rem;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    font-weight: 500; color: var(--earth-dark); margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .project-desc { font-size: 0.85rem; line-height: 1.75; color: var(--text-light); margin-bottom: 1.25rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .project-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    padding: 0.25rem 0.6rem; letter-spacing: 0.05em;
+    background: rgba(74,124,89,0.1); color: var(--moss-dark);
+    border: 1px solid rgba(74,124,89,0.2); border-radius: 2px;
+  }
+  .project-link {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--earth-mid); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .project-link:hover { color: var(--moss); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--earth-cream); }
+  .gallery-intro { font-size: 0.95rem; line-height: 1.8; color: var(--text-light); max-width: 600px; margin-bottom: 2.5rem; }
+  .gallery-upload-zone {
+    border: 2px dashed var(--earth-sand);
+    border-radius: 6px; padding: 2rem; text-align: center;
+    cursor: pointer; transition: all 0.3s; margin-bottom: 2.5rem;
+    background: rgba(217,188,140,0.1);
+  }
+  .gallery-upload-zone:hover { border-color: var(--earth-warm); background: rgba(217,188,140,0.2); }
+  .gallery-upload-zone i { font-size: 2rem; color: var(--earth-warm); display: block; margin-bottom: 0.75rem; }
+  .gallery-upload-zone p { font-size: 0.85rem; color: var(--text-light); }
+  .gallery-upload-zone span { color: var(--earth-mid); font-weight: 600; cursor: pointer; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .gallery-item {
+    border-radius: 4px; overflow: hidden; position: relative;
+    aspect-ratio: 4/3; cursor: pointer;
+    background: var(--earth-brown);
+    transition: transform 0.3s;
+  }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item:nth-child(4) { grid-column: span 2; aspect-ratio: 2/1; }
+  .gallery-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.75rem;
+  }
+  .gp-1 { background: linear-gradient(135deg, #3D2B1A, #5C3D1E); }
+  .gp-2 { background: linear-gradient(135deg, #2D4A2D, #4A7C59); }
+  .gp-3 { background: linear-gradient(135deg, #3D4D5C, #5C3D1E); }
+  .gp-4 { background: linear-gradient(135deg, #2C1A0E, #4A7C59); }
+  .gp-5 { background: linear-gradient(135deg, #5C3D1E, #7A5230); }
+  .gp-6 { background: linear-gradient(135deg, #2D4A2D, #3D2B1A); }
+  .gallery-placeholder i { font-size: 2rem; color: rgba(217,188,140,0.4); }
+  .gallery-placeholder span { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: rgba(217,188,140,0.5); letter-spacing: 0.1em; }
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(28,16,8,0.85));
+    padding: 1.5rem 1rem 0.75rem;
+    color: var(--earth-sand); font-size: 0.78rem;
+    transform: translateY(100%); transition: transform 0.3s;
+  }
+  .gallery-item:hover .gallery-caption { transform: translateY(0); }
+  #gallery-input { display: none; }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .cert-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .cert-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(to bottom, var(--earth-warm), var(--moss));
+  }
+  .cert-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(44,26,14,0.1); }
+  .cert-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .cert-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: var(--earth-dark); margin-bottom: 0.4rem; }
+  .cert-issuer { font-size: 0.78rem; color: var(--moss); font-weight: 600; margin-bottom: 0.75rem; }
+  .cert-date { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--text-light); letter-spacing: 0.08em; }
+  .cert-upload-area {
+    border: 2px dashed var(--border); border-radius: 4px;
+    padding: 1.5rem; text-align: center; cursor: pointer;
+    transition: all 0.3s; background: var(--earth-light);
+    display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  }
+  .cert-upload-area:hover { border-color: var(--earth-warm); }
+  .cert-upload-area i { font-size: 1.5rem; color: var(--earth-warm); }
+  .cert-upload-area span { font-size: 0.8rem; color: var(--text-light); }
+
+  /* ── RESUME ── */
+  #resume { background: var(--earth-dark); }
+  #resume .section-tag { color: var(--earth-sand); }
+  #resume .section-title { color: var(--earth-cream); }
+  #resume .divider { background: linear-gradient(90deg, var(--earth-warm), transparent); }
+  .resume-container {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start;
+  }
+  .resume-actions { display: flex; flex-direction: column; gap: 1rem; }
+  .resume-info {
+    font-size: 0.9rem; line-height: 1.8; color: rgba(245,237,216,0.6); margin-bottom: 2rem;
+  }
+  .btn-download {
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--earth-warm); color: var(--earth-dark);
+    padding: 1rem 1.5rem; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s;
+    border: none; cursor: pointer; width: fit-content;
+  }
+  .btn-download:hover { background: var(--earth-sand); transform: translateY(-2px); }
+  .resume-upload {
+    border: 2px dashed rgba(196,151,90,0.3); border-radius: 6px;
+    padding: 1.5rem; text-align: center; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .resume-upload:hover { border-color: rgba(196,151,90,0.6); background: rgba(196,151,90,0.05); }
+  .resume-upload i { font-size: 1.75rem; color: var(--earth-warm); display: block; margin-bottom: 0.75rem; }
+  .resume-upload p { font-size: 0.82rem; color: rgba(245,237,216,0.5); }
+  .resume-preview {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(196,151,90,0.15);
+    border-radius: 4px; min-height: 500px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem; padding: 2rem;
+  }
+  .resume-preview i { font-size: 4rem; color: rgba(196,151,90,0.2); }
+  .resume-preview p { font-size: 0.85rem; color: rgba(245,237,216,0.4); }
+  #resume-frame { width: 100%; min-height: 480px; border: none; border-radius: 2px; display: none; }
+
+  /* ── PHD INTERESTS ── */
+  .phd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1rem; }
+  .phd-card {
+    background: var(--earth-cream); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2rem; position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .phd-card:hover { transform: translateY(-3px); border-color: var(--earth-warm); }
+  .phd-card-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 4rem;
+    font-weight: 300; color: var(--earth-sand);
+    line-height: 1; margin-bottom: 1rem; position: absolute; top: 1rem; right: 1.5rem;
+  }
+  .phd-card i { font-size: 1.5rem; color: var(--moss); margin-bottom: 1rem; display: block; }
+  .phd-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 500; color: var(--earth-dark); margin-bottom: 0.6rem; }
+  .phd-card p { font-size: 0.83rem; line-height: 1.7; color: var(--text-light); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--earth-cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; }
+  .contact-info { }
+  .contact-item { display: flex; gap: 1rem; margin-bottom: 2rem; align-items: flex-start; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--earth-brown); color: var(--earth-sand);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; flex-shrink: 0;
+  }
+  .contact-item-text strong { display: block; font-size: 0.82rem; color: var(--earth-mid); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-item-text a, .contact-item-text span { font-size: 0.92rem; color: var(--text-dark); text-decoration: none; }
+  .contact-item-text a:hover { color: var(--moss); }
+  .contact-form { }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label { display: block; font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; }
+  .form-input, .form-textarea {
+    width: 100%; padding: 0.85rem 1rem;
+    border: 1px solid var(--border); border-radius: 2px;
+    background: white; font-family: 'Lato', sans-serif; font-size: 0.9rem;
+    color: var(--text-dark); transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--earth-warm); }
+  .form-textarea { resize: vertical; min-height: 130px; }
+  #form-status { font-size: 0.85rem; color: var(--moss); margin-top: 0.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--earth-dark); color: rgba(245,237,216,0.5);
+    padding: 3rem 0 2rem;
+    border-top: 1px solid rgba(196,151,90,0.1);
+  }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+  .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--earth-sand); }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; }
+  .footer-links { display: flex; gap: 1.25rem; }
+  .footer-links a { color: rgba(245,237,216,0.4); font-size: 1rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--earth-warm); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { height: 280px; }
+    .hero-stats { left: 2rem; bottom: 1.5rem; gap: 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { max-width: 340px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: auto; grid-template-columns: 1fr; }
+    .project-card.featured .project-visual { aspect-ratio: 16/9; min-height: auto; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(4) { grid-column: auto; aspect-ratio: 4/3; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+    .phd-grid { grid-template-columns: 1fr; }
+    .resume-container { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; flex-direction: column; gap: 1.5rem; position: fixed; top: 64px; right: 0; left: 0; background: var(--earth-light); padding: 2rem; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .about-highlights { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .py-section { padding: 5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <div class="nav-logo">Geo<span>Scholar</span> &middot; IITB</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Research</a></li>
+    <li><a href="#gallery">Fieldwork</a></li>
+    <li><a href="#certifications">Certificates</a></li>
+    <li><a href="#resume">Résumé</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Geology · IIT Bombay</div>
+    <h1 class="hero-name">Earth Surface<br><em>Explorer</em></h1>
+    <p class="hero-title">Geomorphology · Remote Sensing · Earth Sciences</p>
+    <p class="hero-desc">
+      A Geology student at IIT Bombay with a deep passion for understanding how landscapes evolve, how tectonics shapes the surface, and how climate and geology interact across time and space.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary"><i class="fas fa-flask"></i> View Research</a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-envelope"></i> Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-strata">
+      <div class="stratum"></div><div class="stratum"></div><div class="stratum"></div>
+      <div class="stratum"></div><div class="stratum"></div><div class="stratum"></div>
+      <div class="stratum"></div><div class="stratum"></div>
+    </div>
+    <div class="hero-icon-wrap">
+      <div class="geo-circle">
+        <i class="fas fa-mountain"></i>
+      </div>
+      <div class="hero-badge">IIT Bombay · 2020–2025</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span>GNR</span>
+      <span>630 Coursework</span>
+    </div>
+    <div class="hero-stat">
+      <span>GIS</span>
+      <span>& Remote Sensing</span>
+    </div>
+    <div class="hero-stat">
+      <span>PhD</span>
+      <span>Aspirant</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" class="py-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card">
+          <div class="about-card-bg"><i class="fas fa-globe-asia"></i></div>
+          <div class="about-card-info">
+            <h3>Geology Student</h3>
+            <p>IIT Bombay · Department of Earth Sciences</p>
+          </div>
+        </div>
+        <div class="about-badge"><i class="fas fa-map-marked-alt"></i> &nbsp;Geomorphology</div>
+      </div>
+      <div class="about-content reveal">
+        <div class="section-header">
+          <div class="section-tag">About Me</div>
+          <h2 class="section-title">Reading Earth's<br><em>Ancient Story</em></h2>
+          <div class="divider"></div>
+        </div>
+        <p class="about-intro">
+          "Every landform is a record of processes that shaped it — my goal is to decode that record."
+        </p>
+        <p class="about-para">
+          I am a Geology student at IIT Bombay with a strong interest in geomorphology, remote sensing, and earth surface processes. My academic journey has been driven by a deep curiosity about how landscapes form, deform, and respond to tectonic and climatic forcing over geological timescales.
+        </p>
+        <p class="about-para">
+          I am passionate about understanding landscape evolution, tectonics, and the complex interactions between climate and earth surface dynamics. Through coursework, fieldwork, and research projects, I have developed a strong foundation in geospatial technologies and quantitative methods in geosciences.
+        </p>
+        <p class="about-para">
+          My long-term goal is to pursue a PhD in geomorphology, contributing to our understanding of how Earth's surface responds to tectonic uplift, climate variability, and human impact.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <i class="fas fa-satellite"></i>
+            <div>
+              <strong>Remote Sensing</strong>
+              <span>Satellite imagery analysis & classification</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-layer-group"></i>
+            <div>
+              <strong>Geomorphology</strong>
+              <span>Landscape evolution & tectonic geomorphology</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-map"></i>
+            <div>
+              <strong>GIS Analysis</strong>
+              <span>ArcGIS · QGIS · Spatial data processing</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-compass"></i>
+            <div>
+              <strong>Field Geology</strong>
+              <span>Geological mapping & structural analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education" class="py-section alt-bg">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Academic Journey</div>
+      <h2 class="section-title">Education &amp; <em>Timeline</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-year">2020 – Present</div>
+        <div class="timeline-title">msc</div>
+        <div class="timeline-sub">Indian Institute of Technology Bombay (IIT Bombay)</div>
+        <div class="timeline-desc">
+          Pursuing an integrated program in Geology with a specialization in geomorphology and geospatial technologies. Engaged in coursework, field geology, and research projects bridging earth surface processes with modern geospatial methodologies.
+        </div>
+        <div class="courses-list">
+          <span class="course-tag">GNR 630 – Geospatial Technologies</span>
+          <span class="course-tag">Structural Geology</span>
+          <span class="course-tag">Remote Sensing & GIS</span>
+          <span class="course-tag">Geomorphology</span>
+          <span class="course-tag">Tectonic Geomorphology</span>
+          <span class="course-tag">Quaternary Geology</span>
+          <span class="course-tag">Digital Terrain Analysis</span>
+          <span class="course-tag">Sedimentology</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Field Camps</div>
+        <div class="timeline-title">Geological Field Training</div>
+        <div class="timeline-sub">Various Locations – Himalayan & Deccan Terrain</div>
+        <div class="timeline-desc">
+          Participated in intensive geological mapping field camps, including structural mapping, lithological identification, and geomorphological assessment of diverse terrain types across India's varied geological provinces.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Upcoming</div>
+        <div class="timeline-title">PhD in Geomorphology</div>
+        <div class="timeline-sub">Target: 2025–2026 Applications</div>
+        <div class="timeline-desc">
+          Planning to apply to PhD programs in geomorphology with a focus on tectonic geomorphology, fluvial processes, or climate-landscape interactions at leading research universities globally.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills" class="py-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Competencies</div>
+      <h2 class="section-title">Technical <em>Skills</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🗺️</div>
+        <h3>GIS & Spatial Analysis</h3>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>ArcGIS Pro</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>QGIS</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Spatial Statistics</span><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>DEM Analysis</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🛰️</div>
+        <h3>Remote Sensing</h3>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>ENVI / ERDAS</span><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Google Earth Engine</span><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:68%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Image Classification</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>SAR Processing</span><span>Beginner</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:45%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">⛏️</div>
+        <h3>Field Geology</h3>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Geological Mapping</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Structural Analysis</span><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:74%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Rock Identification</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>GPS & Compass</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">💻</div>
+        <h3>Programming & Data</h3>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Python (GeoPandas)</span><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>MATLAB</span><span>Beginner</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:42%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>R (Statistical Analysis)</span><span>Beginner</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:40%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Excel / Data Analysis</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">🏔️</div>
+        <h3>Geomorphology</h3>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Fluvial Geomorphology</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Tectonic Geomorphology</span><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Terrain Analysis</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Quaternary Methods</span><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-icon">📊</div>
+        <h3>Research Skills</h3>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Scientific Writing</span><span>Intermediate</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Literature Review</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:84%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Report Preparation</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:86%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-label"><span>Presentation Skills</span><span>Advanced</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects" class="py-section alt-bg">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Research & Projects</div>
+      <h2 class="section-title">Academic <em>Work</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card featured reveal">
+        <div class="project-visual">
+          <div class="project-visual-pattern"></div>
+          <i class="fas fa-satellite-dish"></i>
+          <div class="project-type">GNR 630 Coursework</div>
+        </div>
+        <div class="project-body">
+          <div class="project-num">01 / Featured</div>
+          <h3 class="project-title">Geospatial Analysis of Terrain Morphometry using DEM Data</h3>
+          <p class="project-desc">
+            Conducted quantitative terrain analysis using SRTM and ALOS DEM datasets within the GNR 630 Geospatial Technologies coursework. Applied morphometric parameters including hypsometric integrals, basin elongation ratios, and drainage density analysis to evaluate landscape evolution stages. GIS-based watershed delineation and stream network extraction were key components.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">ArcGIS Pro</span>
+            <span class="project-tag">DEM Analysis</span>
+            <span class="project-tag">Morphometry</span>
+            <span class="project-tag">Watershed Delineation</span>
+            <span class="project-tag">GNR 630</span>
+          </div>
+          <label class="project-link" style="cursor:pointer">
+            <i class="fas fa-file-upload"></i> Upload Project Report
+            <input type="file" accept=".pdf" style="display:none" onchange="handleProjectUpload(this,'proj1')">
+          </label>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-visual">
+          <div class="project-visual-pattern"></div>
+          <i class="fas fa-map-marked-alt"></i>
+          <div class="project-type">Remote Sensing</div>
+        </div>
+        <div class="project-body">
+          <div class="project-num">02</div>
+          <h3 class="project-title">Land Use / Land Cover Mapping using Multi-Spectral Imagery</h3>
+          <p class="project-desc">
+            Performed supervised and unsupervised classification of Landsat-8 OLI imagery to produce LULC maps for a study area in the Deccan Plateau. Accuracy assessment using confusion matrices yielded overall accuracy &gt;87%. Applied NDVI, NDWI, and other spectral indices for enhanced thematic mapping.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Landsat-8</span>
+            <span class="project-tag">LULC Classification</span>
+            <span class="project-tag">NDVI / NDWI</span>
+            <span class="project-tag">QGIS</span>
+          </div>
+          <label class="project-link" style="cursor:pointer">
+            <i class="fas fa-file-upload"></i> Upload Report
+            <input type="file" accept=".pdf" style="display:none" onchange="handleProjectUpload(this,'proj2')">
+          </label>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-visual" style="background: linear-gradient(135deg, #2D4A2D, #3D4D5C);">
+          <div class="project-visual-pattern"></div>
+          <i class="fas fa-layer-group"></i>
+          <div class="project-type">Field Geology</div>
+        </div>
+        <div class="project-body">
+          <div class="project-num">03</div>
+          <h3 class="project-title">Structural Geological Mapping – Field Camp Report</h3>
+          <p class="project-desc">
+            Completed detailed geological mapping during field training camp, including identification of fold and fault structures, measurement of planar and linear elements, and preparation of cross-sections. Integrated field observations with satellite imagery interpretation.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Structural Mapping</span>
+            <span class="project-tag">Strike & Dip</span>
+            <span class="project-tag">Geological Cross-section</span>
+            <span class="project-tag">Field Geology</span>
+          </div>
+          <label class="project-link" style="cursor:pointer">
+            <i class="fas fa-file-upload"></i> Upload Report
+            <input type="file" accept=".pdf" style="display:none" onchange="handleProjectUpload(this,'proj3')">
+          </label>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-visual" style="background: linear-gradient(135deg, #3D2B1A, #6B6560);">
+          <div class="project-visual-pattern"></div>
+          <i class="fas fa-water"></i>
+          <div class="project-type">GIS Research</div>
+        </div>
+        <div class="project-body">
+          <div class="project-num">04</div>
+          <h3 class="project-title">Fluvial Channel Dynamics – GIS-Based Analysis</h3>
+          <p class="project-desc">
+            Investigated channel migration and floodplain dynamics using multi-temporal satellite imagery and GIS analysis. Quantified lateral channel migration rates and analyzed factors controlling planform changes in a reach of a Himalayan river system.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Fluvial Geomorphology</span>
+            <span class="project-tag">Channel Migration</span>
+            <span class="project-tag">Multi-temporal Analysis</span>
+            <span class="project-tag">ArcGIS</span>
+          </div>
+          <label class="project-link" style="cursor:pointer">
+            <i class="fas fa-file-upload"></i> Upload Report
+            <input type="file" accept=".pdf" style="display:none" onchange="handleProjectUpload(this,'proj4')">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery" class="py-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Fieldwork & Visual</div>
+      <h2 class="section-title">Gallery &amp; <em>Documentation</em></h2>
+      <div class="divider"></div>
+    </div>
+    <p class="gallery-intro reveal">
+      A visual record of fieldwork, geological structures, rock samples, and geospatial outputs from coursework and research. Upload your own fieldwork photos below.
+    </p>
+    <div class="gallery-upload-zone reveal" onclick="document.getElementById('gallery-input').click()">
+      <i class="fas fa-images"></i>
+      <p><span>Click to upload</span> or drag & drop fieldwork photos, maps, rock samples, geological structures<br>PNG, JPG, WEBP supported</p>
+    </div>
+    <input type="file" id="gallery-input" multiple accept="image/*" onchange="addGalleryImages(this)">
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item gp-1">
+        <div class="gallery-placeholder">
+          <i class="fas fa-mountain"></i>
+          <span>Terrain / Topography</span>
+        </div>
+        <div class="gallery-caption">Himalayan terrain — geomorphological survey</div>
+      </div>
+      <div class="gallery-item gp-2">
+        <div class="gallery-placeholder">
+          <i class="fas fa-leaf"></i>
+          <span>LULC Map</span>
+        </div>
+        <div class="gallery-caption">Land use classification — Deccan Plateau region</div>
+      </div>
+      <div class="gallery-item gp-3">
+        <div class="gallery-placeholder">
+          <i class="fas fa-layer-group"></i>
+          <span>Rock Outcrop</span>
+        </div>
+        <div class="gallery-caption">Sedimentary strata — field camp observation</div>
+      </div>
+      <div class="gallery-item gp-4">
+        <div class="gallery-placeholder">
+          <i class="fas fa-map"></i>
+          <span>DEM Visualization</span>
+        </div>
+        <div class="gallery-caption">Digital Elevation Model — watershed analysis output</div>
+      </div>
+      <div class="gallery-item gp-5">
+        <div class="gallery-placeholder">
+          <i class="fas fa-compass"></i>
+          <span>Field Mapping</span>
+        </div>
+        <div class="gallery-caption">Structural geological mapping session</div>
+      </div>
+      <div class="gallery-item gp-6">
+        <div class="gallery-placeholder">
+          <i class="fas fa-satellite"></i>
+          <span>Satellite Image</span>
+        </div>
+        <div class="gallery-caption">Landsat-8 false color composite — study area</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ── -->
+<section id="certifications" class="py-section alt-bg">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Credentials</div>
+      <h2 class="section-title">Certifications &amp; <em>Documents</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🛰️</div>
+        <div class="cert-title">Remote Sensing & GIS Applications</div>
+        <div class="cert-issuer">ISRO / SAC – Space Applications Centre</div>
+        <div class="cert-date">Upload your certificate below</div>
+        <br>
+        <label class="cert-upload-area" style="cursor:pointer">
+          <i class="fas fa-file-pdf"></i>
+          <span>Upload Certificate (PDF)</span>
+          <input type="file" accept=".pdf,image/*" style="display:none" onchange="handleCertUpload(this,'cert1')">
+        </label>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🌍</div>
+        <div class="cert-title">Google Earth Engine Fundamentals</div>
+        <div class="cert-issuer">Google / EarthEngine Community</div>
+        <div class="cert-date">Upload your certificate below</div>
+        <br>
+        <label class="cert-upload-area" style="cursor:pointer">
+          <i class="fas fa-file-pdf"></i>
+          <span>Upload Certificate (PDF)</span>
+          <input type="file" accept=".pdf,image/*" style="display:none" onchange="handleCertUpload(this,'cert2')">
+        </label>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">📜</div>
+        <div class="cert-title">Academic Transcripts</div>
+        <div class="cert-issuer">IIT Bombay – Dean's Office</div>
+        <div class="cert-date">Official academic record</div>
+        <br>
+        <label class="cert-upload-area" style="cursor:pointer">
+          <i class="fas fa-file-alt"></i>
+          <span>Upload Transcript (PDF)</span>
+          <input type="file" accept=".pdf" style="display:none" onchange="handleCertUpload(this,'cert3')">
+        </label>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🔬</div>
+        <div class="cert-title">Research Paper / Preprint</div>
+        <div class="cert-issuer">Your Research Publication</div>
+        <div class="cert-date">Upload your publication PDF</div>
+        <br>
+        <label class="cert-upload-area" style="cursor:pointer">
+          <i class="fas fa-book-open"></i>
+          <span>Upload Research Paper (PDF)</span>
+          <input type="file" accept=".pdf" style="display:none" onchange="handleCertUpload(this,'cert4')">
+        </label>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-title">NPTEL Course Certificate</div>
+        <div class="cert-issuer">IIT System – NPTEL Platform</div>
+        <div class="cert-date">Add your NPTEL certificates</div>
+        <br>
+        <label class="cert-upload-area" style="cursor:pointer">
+          <i class="fas fa-award"></i>
+          <span>Upload Certificate (PDF / Image)</span>
+          <input type="file" accept=".pdf,image/*" style="display:none" onchange="handleCertUpload(this,'cert5')">
+        </label>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">➕</div>
+        <div class="cert-title">Add New Document</div>
+        <div class="cert-issuer">Custom Certificate / Award</div>
+        <div class="cert-date">Upload any additional credential</div>
+        <br>
+        <label class="cert-upload-area" style="cursor:pointer">
+          <i class="fas fa-plus-circle"></i>
+          <span>Upload Document</span>
+          <input type="file" accept=".pdf,image/*" style="display:none" onchange="handleCertUpload(this,'cert6')">
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESUME ── -->
+<section id="resume" class="py-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Curriculum Vitae</div>
+      <h2 class="section-title">My <em>Résumé</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="resume-container">
+      <div class="resume-actions reveal">
+        <p class="resume-info">
+          Upload your résumé PDF here. Once uploaded, it will be displayed for preview and available for download. Ideal for sharing with research groups and PhD supervisors.
+        </p>
+        <label class="resume-upload">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Click to upload résumé (PDF)</p>
+          <input type="file" id="resume-file" accept=".pdf" style="display:none" onchange="handleResumeUpload(this)">
+        </label>
+        <button class="btn-download" id="resume-download" style="display:none" onclick="downloadResume()">
+          <i class="fas fa-download"></i> Download Résumé (PDF)
+        </button>
+      </div>
+      <div class="resume-preview reveal" id="resumePreview">
+        <i class="fas fa-file-pdf"></i>
+        <p>Upload your résumé PDF to preview it here</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PHD INTERESTS ── -->
+<section id="phd" class="py-section alt-bg">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Research Vision</div>
+      <h2 class="section-title">Future PhD <em>Interests</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="phd-grid">
+      <div class="phd-card reveal">
+        <span class="phd-card-num">01</span>
+        <i class="fas fa-mountain"></i>
+        <h3>Tectonic Geomorphology</h3>
+        <p>Investigating how tectonic forces drive landscape evolution, particularly in active mountain belts like the Himalayas. Interested in quantifying rock uplift and erosion rates using cosmogenic nuclides and thermochronology.</p>
+      </div>
+      <div class="phd-card reveal">
+        <span class="phd-card-num">02</span>
+        <i class="fas fa-water"></i>
+        <h3>Fluvial Processes & Landscape Response</h3>
+        <p>Understanding how river systems respond to tectonic and climatic forcing, including channel incision, knickpoint migration, and sediment flux in tectonically active landscapes.</p>
+      </div>
+      <div class="phd-card reveal">
+        <span class="phd-card-num">03</span>
+        <i class="fas fa-thermometer-half"></i>
+        <h3>Climate–Landscape Interactions</h3>
+        <p>Exploring how Quaternary climate changes have modulated erosion rates, landscape dynamics, and sediment routing systems across diverse geological settings.</p>
+      </div>
+      <div class="phd-card reveal">
+        <span class="phd-card-num">04</span>
+        <i class="fas fa-satellite"></i>
+        <h3>Remote Sensing in Geomorphology</h3>
+        <p>Developing and applying geospatial methodologies — including InSAR, multi-temporal DEM analysis, and machine learning-based classification — to quantify earth surface changes at scale.</p>
+      </div>
+      <div class="phd-card reveal">
+        <span class="phd-card-num">05</span>
+        <i class="fas fa-globe-asia"></i>
+        <h3>Himalayan Earth Sciences</h3>
+        <p>Focusing on the tectonostratigraphy, geomorphological evolution, and active deformation of the Himalayan orogen as a natural laboratory for earth surface processes research.</p>
+      </div>
+      <div class="phd-card reveal">
+        <span class="phd-card-num">06</span>
+        <i class="fas fa-wind"></i>
+        <h3>Hazard Geomorphology</h3>
+        <p>Assessing geomorphic hazards including landslides, debris flows, and glacial lake outburst floods (GLOFs) in mountain terrains, with applications to disaster risk reduction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="py-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-title">Contact <em>Me</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <a href="mailto:your.email@iitb.ac.in">your.email@iitb.ac.in</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+          <div class="contact-item-text">
+            <strong>LinkedIn</strong>
+            <a href="https://linkedin.com/in/yourprofile" target="_blank">linkedin.com/in/yourprofile</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-university"></i></div>
+          <div class="contact-item-text">
+            <strong>Institution</strong>
+            <span>IIT Bombay, Mumbai 400076, India</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="contact-item-text">
+            <strong>Research Interest</strong>
+            <span>Geomorphology · PhD Opportunities 2025–26</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Prof. / Dr. / Your name" id="cname">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="your@email.com" id="cemail">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" placeholder="PhD Inquiry / Research Collaboration / Internship" id="csubject">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Your message here..." id="cmessage"></textarea>
+        </div>
+        <button class="btn-primary" onclick="sendMessage()">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        <div id="form-status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-name">Geology Portfolio · IIT Bombay</div>
+      <div class="footer-copy">© 2025 · Crafted for Research & Academic Applications</div>
+      <div class="footer-links">
+        <a href="mailto:your.email@iitb.ac.in"><i class="fas fa-envelope"></i></a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/yourprofile" target="_blank"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Nav scroll ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40);
+  });
+
+  // ── Hamburger ──
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  }));
+
+  // ── Scroll Reveal ──
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ── Skill bars animate on view ──
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar-fill').forEach((bar, i) => {
+          setTimeout(() => { bar.style.animation = 'fillBar 1.2s ease forwards'; }, i * 150);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-card').forEach(c => barObserver.observe(c));
+
+  // ── Gallery Upload ──
+  function addGalleryImages(input) {
+    const files = Array.from(input.files);
+    const grid = document.getElementById('galleryGrid');
+    files.forEach(file => {
+      const url = URL.createObjectURL(file);
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.style.background = '#2C1A0E';
+      item.innerHTML = `
+        <img src="${url}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="${file.name}">
+        <div class="gallery-caption">${file.name.replace(/\.[^.]+$/, '')}</div>
+      `;
+      grid.appendChild(item);
+    });
+    input.value = '';
+  }
+
+  // ── Project Upload ──
+  function handleProjectUpload(input, id) {
+    if (!input.files[0]) return;
+    const label = input.closest('label');
+    label.innerHTML = `<i class="fas fa-check-circle"></i> ${input.files[0].name} <a href="${URL.createObjectURL(input.files[0])}" target="_blank" style="margin-left:0.5rem;color:var(--moss)">[View]</a>`;
+    label.style.color = 'var(--moss)';
+  }
+
+  // ── Cert Upload ──
+  function handleCertUpload(input, id) {
+    if (!input.files[0]) return;
+    const area = input.closest('label');
+    const file = input.files[0];
+    const url = URL.createObjectURL(file);
+    area.innerHTML = `
+      <i class="fas fa-check-circle" style="color:var(--moss)"></i>
+      <span style="color:var(--moss);">${file.name}</span>
+      <a href="${url}" target="_blank" style="font-size:0.75rem;color:var(--earth-mid);text-decoration:none;margin-top:0.25rem;">View Document ↗</a>
+    `;
+  }
+
+  // ── Resume Upload ──
+  let resumeURL = null;
+  function handleResumeUpload(input) {
+    if (!input.files[0]) return;
+    resumeURL = URL.createObjectURL(input.files[0]);
+    const preview = document.getElementById('resumePreview');
+    preview.innerHTML = `<iframe id="resume-frame" src="${resumeURL}" style="width:100%;min-height:520px;border:none;border-radius:2px;display:block;"></iframe>`;
+    document.getElementById('resume-download').style.display = 'flex';
+  }
+  function downloadResume() {
+    if (!resumeURL) return;
+    const a = document.createElement('a'); a.href = resumeURL;
+    a.download = 'Resume_Geology_IITB.pdf'; a.click();
+  }
+
+  // ── Contact Form ──
+  function sendMessage() {
+    const n = document.getElementById('cname').value.trim();
+    const e = document.getElementById('cemail').value.trim();
+    const s = document.getElementById('csubject').value.trim();
+    const m = document.getElementById('cmessage').value.trim();
+    const status = document.getElementById('form-status');
+    if (!n || !e || !m) { status.textContent = 'Please fill in all required fields.'; status.style.color = '#c0392b'; return; }
+    const mailto = `mailto:your.email@iitb.ac.in?subject=${encodeURIComponent(s || 'Portfolio Contact')}&body=${encodeURIComponent(`Name: ${n}\nEmail: ${e}\n\n${m}`)}`;
+    window.location.href = mailto;
+    status.textContent = '✓ Opening your email client...';
+    status.style.color = 'var(--moss)';
+  }
+</script>
+</body>
+</html>
